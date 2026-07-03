@@ -1,0 +1,36 @@
+<h2>Gestión de Miembros</h2>
+
+<form (ngSubmit)="guardar()" class="formulario">
+  <input type="text" placeholder="Nombre" [(ngModel)]="miembro.nombre" name="nombre" required>
+  <input type="text" placeholder="Apellido" [(ngModel)]="miembro.apellido" name="apellido" required>
+  <input type="date" [(ngModel)]="miembro.fecha_nacimiento" name="fecha_nacimiento" required>
+  <input type="text" placeholder="Tipo de membresía" [(ngModel)]="miembro.tipo_membresia" name="tipo_membresia" required>
+
+  <button type="submit">Guardar</button>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Apellido</th>
+      <th>Fecha nacimiento</th>
+      <th>Membresía</th>
+      <th>Acción</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let m of miembros">
+      <td>{{ m.miembro_id }}</td>
+      <td>{{ m.nombre }}</td>
+      <td>{{ m.apellido }}</td>
+      <td>{{ m.fecha_nacimiento | date:'yyyy-MM-dd' }}</td>
+      <td>{{ m.tipo_membresia }}</td>
+      <td>
+        <button class="btn-eliminar" (click)="eliminar(m.miembro_id)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>

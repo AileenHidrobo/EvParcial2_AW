@@ -1,0 +1,64 @@
+<h2>Sesiones de Entrenamiento</h2>
+
+<form (ngSubmit)="guardar()" class="formulario">
+
+  <select [(ngModel)]="sesion.miembro_id" name="miembro_id" required>
+    <option [value]="0">Seleccione un miembro</option>
+    <option *ngFor="let m of miembros" [value]="m.miembro_id">
+      {{ m.nombre }} {{ m.apellido }}
+    </option>
+  </select>
+
+  <select [(ngModel)]="sesion.entrenador_id" name="entrenador_id" required>
+    <option [value]="0">Seleccione un entrenador</option>
+    <option *ngFor="let e of entrenadores" [value]="e.entrenador_id">
+      {{ e.nombre }} - {{ e.especialidad }}
+    </option>
+  </select>
+
+  <input type="datetime-local"
+         [(ngModel)]="sesion.fecha_sesion"
+         name="fecha_sesion"
+         required>
+
+  <input type="text"
+         placeholder="Tipo de entrenamiento"
+         [(ngModel)]="sesion.tipo_entrenamiento"
+         name="tipo_entrenamiento"
+         required>
+
+  <input type="text"
+         placeholder="Observaciones"
+         [(ngModel)]="sesion.observaciones"
+         name="observaciones">
+
+  <button type="submit">Guardar</button>
+</form>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Miembro</th>
+      <th>Entrenador</th>
+      <th>Fecha</th>
+      <th>Tipo</th>
+      <th>Observaciones</th>
+      <th>Acción</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let s of sesiones">
+      <td>{{ s.sesion_id }}</td>
+      <td>{{ obtenerNombreMiembro(s.miembro_id) }}</td> 
+      <td>{{ obtenerNombreEntrenador(s.entrenador_id) }}</td>
+      <td>{{ s.fecha_sesion | date:'yyyy-MM-dd HH:mm' }}</td>
+      <td>{{ s.tipo_entrenamiento }}</td>
+      <td>{{ s.observaciones }}</td>
+      <td>
+        <button class="btn-eliminar" (click)="eliminar(s.sesion_id)">Eliminar</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
